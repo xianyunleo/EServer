@@ -176,8 +176,8 @@ export default class NginxWebsite {
         const toHttpsMatch = text.match(toHttpsPattern)
         return {
             port: portMatch ? parseInt(portMatch[1]) : null,
-            certPath: certMatch ? certMatch[1] : null,
-            keyPath: keyMatch ? keyMatch[1] : null,
+            certPath: certMatch ? Nginx.unquotePath(certMatch[1]) : null,
+            keyPath: keyMatch ? Nginx.unquotePath(keyMatch[1]) : null,
             isForceHttps: !!(toHttpsMatch && toHttpsMatch[1].trim())
         }
     }

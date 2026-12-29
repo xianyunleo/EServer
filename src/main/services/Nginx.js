@@ -208,6 +208,36 @@ export default class Nginx {
     }
 
     /**
+     * nginx配置中的路径：包含空白字符时用双引号包裹
+     * @param filePath {string}
+     * @returns {string}
+     */
+    static quotePath(filePath) {
+        if (!filePath || !/\s/.test(filePath)) {
+            return filePath;
+        }
+        return `"${filePath.replace(/"/g, '\\"')}"`;
+    }
+
+    /**
+     * 解析nginx配置中的路径：兼容带双引号和不带引号
+     * @param filePath {string}
+     * @returns {string}
+     */
+    static unquotePath(filePath) {
+        if (!filePath) {
+            return filePath;
+        }
+        const value = filePath.trim();
+        const first = value[0];
+        const last = value[value.length - 1];
+        if (value.length >= 2 && first === '"' && last === '"') {
+            return value.slice(1, -1).replace(/\\"/g, '"');
+        }
+        return value;
+    }
+
+    /**
      * 获取端口号，根据配置文件路径名
      * @param path
      * @returns {number}
@@ -221,8 +251,8 @@ export default class Nginx {
     }
 
     static getSslConfText(certPath, ketPath) {
-        const text = `${T}ssl_certificate ${certPath};
-${T}ssl_certificate_key ${ketPath};
+        const text = `${T}ssl_certificate ${Nginx.quotePath(certPath)};
+${T}ssl_certificate_key ${Nginx.quotePath(ketPath)};
 ${T}ssl_protocols TLSv1.1 TLSv1.2 TLSv1.3;
 ${T}ssl_prefer_server_ciphers on;`
 
