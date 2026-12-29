@@ -1,7 +1,7 @@
 {
   "name": "eserver",
   "productName": "EServer",
-  "version": "v6.3.1",
+  "version": "v6.4.0",
   "description": "EServer",
   "main": "./out/main/index.js",
   "author": "xianyunleo",
